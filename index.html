@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ja" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111d">
+  <title>わたしの地球観測室</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container py-4 py-lg-5">
+    <header class="masthead mb-4 mb-lg-5">
+      <a class="wordmark" href="#" aria-label="地球観測室 ホーム">
+        <span class="wordmark-icon" aria-hidden="true">◎</span>
+        EARTH / OBSERVATORY
+      </a>
+      <span class="live-indicator"><span class="live-dot"></span> DATA FROM THE PLANET</span>
+    </header>
+
+    <section class="intro mb-4 mb-lg-5" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow mb-2">A SMALL WINDOW INTO A RESTLESS EARTH</p>
+        <h1 id="page-title">いま、この瞬間の地球</h1>
+        <p class="lead-copy mb-0">地図の向こうで起きていることを、届いたデータから見つけよう。</p>
+      </div>
+      <div class="data-stamp">
+        <span id="status" class="badge text-bg-secondary">準備中</span>
+        <span class="stamp-label">OBSERVATION</span>
+        <time id="generated">データを読み込んでいます</time>
+      </div>
+    </section>
+
+    <section class="stats-grid mb-4" aria-label="地震データの概要">
+      <article class="stat-card stat-card-primary">
+        <p class="stat-label">過去30日間の地震</p>
+        <p class="stat-number"><span id="count">---</span><span class="stat-unit">件</span></p>
+        <p class="stat-foot">マグニチュード 4.5 以上</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">最大マグニチュード</p>
+        <p class="stat-number"><span id="max-mag">--</span><span class="stat-unit">M</span></p>
+        <p class="stat-foot" id="max-place">データ待機中</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">最も深い震源</p>
+        <p class="stat-number"><span id="deepest">--</span><span class="stat-unit">km</span></p>
+        <p class="stat-foot" id="deepest-place">データ待機中</p>
+      </article>
+    </section>
+
+    <div id="load-error" class="alert alert-danger d-none" role="alert"></div>
+
+    <section class="observatory-panel">
+      <div class="panel-topline">
+        <div>
+          <p class="eyebrow mb-1">OBSERVATION LOG / 01</p>
+          <h2 class="panel-title mb-0">地球のデータをひらく</h2>
+        </div>
+        <span class="record-count"><span class="record-dot"></span><span id="record-count">---</span> RECORDS</span>
+      </div>
+
+      <ul class="nav nav-tabs observatory-tabs" id="observation-tabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="map-tab" data-bs-toggle="tab" data-bs-target="#map-pane" type="button" role="tab" aria-controls="map-pane" aria-selected="true">01 <span>震源の分布</span></button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="border-tab" data-bs-toggle="tab" data-bs-target="#border-pane" type="button" role="tab" aria-controls="border-pane" aria-selected="false">02 <span>1文字の謎</span></button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="question-tab" data-bs-toggle="tab" data-bs-target="#question-pane" type="button" role="tab" aria-controls="question-pane" aria-selected="false">03 <span>自分の謎</span></button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <section class="tab-pane fade show active" id="map-pane" role="tabpanel" aria-labelledby="map-tab" tabindex="0">
+          <div class="tab-heading">
+            <div>
+              <p class="eyebrow mb-1">NO MAP, JUST DATA</p>
+              <h3>点だけで見る、地球のゆれ</h3>
+            </div>
+            <p class="map-hint mb-0"><span class="legend-dot"></span> 1点 = 1つの地震</p>
+          </div>
+          <div class="map-wrap">
+            <svg id="map" class="board" viewBox="0 0 360 180" role="img" aria-label="世界の地震の場所に点を打った図"></svg>
+          </div>
+          <div class="map-caption">
+            <span>経度 → x　／　緯度 → y</span>
+            <span>−180° <span class="axis-line"></span> 180°</span>
+          </div>
+          <p class="insight-note mb-0"><span aria-hidden="true">↳</span> 地図を描かなくても、点の集まりに地球の輪郭が見えてくる。</p>
+        </section>
+
+        <section class="tab-pane fade" id="border-pane" role="tabpanel" aria-labelledby="border-tab" tabindex="0">
+          <div class="tab-heading">
+            <div>
+              <p class="eyebrow mb-1">ONE CHARACTER CHANGES THE COUNT</p>
+              <h3>「未満」と「以下」のあいだ</h3>
+            </div>
+            <span class="question-mark" aria-hidden="true">?</span>
+          </div>
+          <div class="riddle-card">
+            <p class="riddle-kicker">THE 10 KM QUESTION</p>
+            <p class="riddle-prompt mb-3">深さ 10 km <strong>未満</strong>は <span id="under-preview">---</span> 件。<br>「<code>&lt;</code>」を「<code>&lt;=</code>」に変えたら、何件増える？</p>
+            <button type="button" class="btn btn-reveal" id="reveal-border">＝を1文字足して答えを見る <span aria-hidden="true">↗</span></button>
+            <p class="guess-note mb-0">押す前に、増える件数を予想してみよう。</p>
+          </div>
+          <div id="riddle-result" class="riddle-result d-none" aria-live="polite">
+            <p class="compare-caption">どちらも、全 <strong id="border-total">---</strong> 件に対する割合</p>
+            <div class="progress-entry">
+              <div class="progress-label"><span>深さ 10 km 未満</span><strong id="under-text">---</strong></div>
+              <div class="progress" role="progressbar" aria-label="深さ10km未満の割合" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar progress-under" id="under-bar" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="progress-entry">
+              <div class="progress-label"><span>深さ 10 km 以下</span><strong id="upto-text">---</strong></div>
+              <div class="progress" role="progressbar" aria-label="深さ10km以下の割合" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar progress-upto" id="upto-bar" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="delta-answer"><span class="delta-equals">＝</span><span>増えた <strong id="exact-count">---</strong> 件は、すべて深さ<strong>ちょうど 10 km</strong>。</span></div>
+          </div>
+        </section>
+
+        <section class="tab-pane fade" id="question-pane" role="tabpanel" aria-labelledby="question-tab" tabindex="0">
+          <div class="tab-heading">
+            <div>
+              <p class="eyebrow mb-1">MY QUESTION / 01</p>
+              <h3>深い地震ほど、規模は大きい？</h3>
+            </div>
+            <span class="question-mark" aria-hidden="true">↗</span>
+          </div>
+          <p class="question-description">震源の深さ 70 km を境に、浅い地震と深い地震の平均マグニチュードを比べる。</p>
+          <div class="comparison-grid">
+            <article class="comparison-card">
+              <div class="comparison-top"><span class="comparison-dot shallow"></span><span>浅い地震 <small>深さ 70 km 未満</small></span></div>
+              <strong class="comparison-value">M <span id="shallow-mean">--</span></strong>
+              <span class="comparison-sub"><span id="shallow-count">--</span> 件の平均</span>
+              <div class="mini-track"><span id="shallow-bar" class="mini-bar shallow-bar"></span></div>
+            </article>
+            <article class="comparison-card">
+              <div class="comparison-top"><span class="comparison-dot deep"></span><span>深い地震 <small>深さ 70 km 以上</small></span></div>
+              <strong class="comparison-value">M <span id="deep-mean">--</span></strong>
+              <span class="comparison-sub"><span id="deep-count">--</span> 件の平均</span>
+              <div class="mini-track"><span id="deep-bar" class="mini-bar deep-bar"></span></div>
+            </article>
+          </div>
+          <p class="scale-note mb-0">棒の長さは M0〜M8 の共通スケールで表示</p>
+          <div class="conclusion-box">
+            <span class="conclusion-mark" aria-hidden="true">↳</span>
+            <p id="question-conclusion" class="mb-0">データを読み込むと、結果がここに表示されます。</p>
+          </div>
+          <div class="accordion investigation-accordion" id="investigation-accordion">
+            <div class="accordion-item">
+              <h4 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#prediction-collapse" aria-expanded="false" aria-controls="prediction-collapse">調べる前の予想と答え合わせ</button>
+              </h4>
+              <div id="prediction-collapse" class="accordion-collapse collapse" data-bs-parent="#investigation-accordion">
+                <div class="accordion-body">
+                  <p><strong>予想：</strong>深い地震ほどマグニチュードが大きい。</p>
+                  <p class="mb-0"><strong>観測：</strong><span id="prediction-answer">比較結果を読み込み中です。</span> 予想と実際を比べて、どうしてそうなったのか考えてみよう。</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h4 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#method-collapse" aria-expanded="false" aria-controls="method-collapse">どんなふうに比べた？</button>
+              </h4>
+              <div id="method-collapse" class="accordion-collapse collapse" data-bs-parent="#investigation-accordion">
+                <div class="accordion-body">地震の深さを 70 km 未満と 70 km 以上に分け、各グループのマグニチュードの平均を計算した。比較に使ったのは、過去30日間の M4.5 以上の地震だけ。</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h4 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#limits-collapse" aria-expanded="false" aria-controls="limits-collapse">この結果から言えること・言えないこと</button>
+              </h4>
+              <div id="limits-collapse" class="accordion-collapse collapse" data-bs-parent="#investigation-accordion">
+                <div class="accordion-body">これは30日間・M4.5以上だけの観測で、地震全体の法則を証明するものではない。平均の差が小さいときは、データのばらつきや観測期間もあわせて考える。</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="page-footer mt-4">
+      <span>DATA SOURCE: <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson" target="_blank" rel="noopener noreferrer">USGS Earthquake Hazards Program ↗</a></span>
+      <span>OBSERVE CAREFULLY. STAY CURIOUS.</span>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>
